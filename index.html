@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MarketMind | Business Intelligence AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-chart-pie"></i> MarketMind
+            </div>
+            <button id="how-it-works-btn" class="nav-link"><i class="fa-solid fa-circle-info"></i> How it Works</button>
+        </nav>
+
+        <main>
+            <div class="hero-section">
+                <h1>Validate Your Business Idea</h1>
+                <p>AI-powered market analysis to help you make smarter decisions.</p>
+            </div>
+
+            <div class="search-card">
+                <form id="analysis-form">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="business-type"><i class="fa-solid fa-store"></i> Business Type</label>
+                            <input type="text" id="business-type" placeholder="e.g. Bookstore, Cafe, Gym" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="location"><i class="fa-solid fa-location-dot"></i> Location</label>
+                            <input type="text" id="location" placeholder="e.g. Vijay Nagar, Indore" required>
+                        </div>
+                    </div>
+                    <button type="submit" id="analyze-btn">
+                        <span>Analyze Market</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div id="recent-searches" class="recent-searches hidden">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Searches</h3>
+                <div id="recent-list" class="tags-container"></div>
+            </div>
+
+            <div id="loading-indicator" class="hidden">
+                <div class="spinner"></div>
+                <p>Scanning local market data...</p>
+            </div>
+
+            <div id="results-section" class="results-container hidden">
+                <div class="results-header">
+                    <h2>Analysis Report</h2>
+                    <button id="print-btn" class="secondary-btn"><i class="fa-solid fa-print"></i> Save Report</button>
+                </div>
+                <div id="report-output"></div>
+            </div>
+        </main>
+
+        <!-- Modal -->
+        <div id="info-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>How MarketMind Works</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-icon">1</div>
+                        <div class="step-text">
+                            <strong>Input Phase</strong>
+                            <p>You provide the business type and location.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">2</div>
+                        <div class="step-text">
+                            <strong>Location Lookup</strong>
+                            <p>We pinpoint the exact coordinates using OpenStreetMap's Nominatim API.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">3</div>
+                        <div class="step-text">
+                            <strong>Competitor Scan</strong>
+                            <p>We search a 10km radius for existing competitors using the Overpass API.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">4</div>
+                        <div class="step-text">
+                            <strong>AI Analysis</strong>
+                            <p>We evaluate market saturation and provide a verdict (Good, Average, Bad).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
